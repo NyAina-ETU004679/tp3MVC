@@ -33,3 +33,19 @@ alter table tournees
 add constraint fk_tournee_moto
 foreign key (moto_id)
 references motos(id);
+
+CREATE TABLE IF NOT EXISTS panne (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_moto INT NOT NULL,
+    date_debut DATE NOT NULL,
+    date_fin DATE NULL, -- NULL si la panne est toujours en cours
+    motif VARCHAR(255) NULL,
+    CONSTRAINT fk_panne_moto
+        FOREIGN KEY (id_moto) REFERENCES moto(id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    CONSTRAINT chk_dates_panne
+        CHECK (date_fin IS NULL OR date_fin >= date_debut)
+) 
+
+CREATE INDEX idx_panne_moto_dates ON panne (id_moto, date_debut, date_fin);
