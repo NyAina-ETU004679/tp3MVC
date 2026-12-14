@@ -22,7 +22,7 @@
 | Étudiant 2 : numéro étudiant | |
 | Étudiant 2 : user Git | |
 | SGBD choisi (MySQL ou PostgreSQL) | |
-| Lien du dépôt Git | |
+| Lien du dépôt Git | https://github.com/NyAina-ETU004679/tp3MVC.git |
 | Date de dernière mise à jour | |
 
 ## Avancement global
