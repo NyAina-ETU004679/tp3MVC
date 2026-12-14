@@ -21,13 +21,15 @@ CREATE TABLE tournee (
     fin_heure TIME NULL,
     recette_montant DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
     carburant_montant DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
-    kilometres INT NOT NULL DEFAULT 0,
-    CONSTRAINT fk_tournee_livreur
-        FOREIGN KEY (livreur_id) REFERENCES livreur(id)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT,
-    CONSTRAINT fk_tournee_moto
-        FOREIGN KEY (moto_id) REFERENCES moto(id)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT
-) ;
+    kilometres INT NOT NULL DEFAULT 0
+);
+
+alter table tournee
+add constraint fk_tournee_livreur
+foreign key (livreur_id)
+references livreur(id);
+
+alter table tournee
+add constraint fk_tournee_moto
+foreign key (moto_id)
+references moto(id);
