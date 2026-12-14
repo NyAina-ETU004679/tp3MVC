@@ -28,3 +28,13 @@ $router->group('', function(Router $router) use ($app) {
 	});
 	
 }, [ SecurityHeadersMiddleware::class ]);
+
+$router->get('/test-db', function () use ($app){
+	try{
+		$db = $app->db();
+		$row = $db->fetchRow('SELECT VERSION() AS version');
+		$app->json(["ok" => true]);
+	} catch (\Throwable $e){
+		$app->json(["ok" => false, "new" => "vaoao"]);
+	}
+});
