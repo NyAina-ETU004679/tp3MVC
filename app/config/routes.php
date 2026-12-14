@@ -35,6 +35,6 @@ $router->get('/test-db', function () use ($app){
 		$row = $db->fetchRow('SELECT VERSION() AS version');
 		$app->json(["ok" => true]);
 	} catch (\Throwable $e){
-		$app->json(["ok" => false, "new" => "vaoao"]);
+		$app->json(["ok" => false, 'error' => $e->getMessage(),]);
 	}
 });
