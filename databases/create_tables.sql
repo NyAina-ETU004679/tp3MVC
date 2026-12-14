@@ -49,3 +49,14 @@ CREATE TABLE IF NOT EXISTS pannes (
 ) 
 
 CREATE INDEX idx_panne_moto_dates ON pannes (id_moto, date_debut, date_fin);
+
+CREATE TABLE depots (
+    id_depot INT PRIMARY KEY AUTO_INCREMENT,
+    nom TEXT NOT NULL UNIQUE,
+    adresse TEXT
+);
+
+CREATE TABLE zones (
+    id_zone INT PRIMARY KEY AUTO_INCREMENT,
+    nom TEXT NOT NULL UNIQUE
+);
