@@ -77,16 +77,15 @@ ADD CONSTRAINT fk_desservir_zone FOREIGN KEY (id_zon) REFERENCES zones(id_zon);
 
 CREATE TABLE IF NOT EXISTS historique_versement_minimum (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    id_moto INT NOT NULL,
+    id_mot INT NOT NULL,
     versement_minimum DECIMAL(12, 2) NOT NULL,
     date_debut_effet DATE NOT NULL,
-    CONSTRAINT fk_hvm_moto
-        FOREIGN KEY (id_moto) REFERENCES moto(id)
-        ON DELETE RESTRICT
-        ON UPDATE CASCADE,
     CONSTRAINT chk_versement_min_positif
         CHECK (versement_minimum >= 0)
 ) ;
+alter table historique_versement_minimum
+    ADD CONSTRAINT fk_hvm_moto
+    FOREIGN KEY (id_mot) REFERENCES motos(id_mot);
 
 CREATE TABLE IF NOT EXISTS parametre_salaire (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -103,19 +102,16 @@ CREATE TABLE IF NOT EXISTS parametre_salaire (
 CREATE TABLE IF NOT EXISTS salaire_journalier (
     id INT AUTO_INCREMENT PRIMARY KEY,
     date_jour DATE NOT NULL,
-    id_livreur INT NOT NULL,
-    id_moto INT NOT NULL,
+    id_liv INT NOT NULL,
+    id_mot INT NOT NULL,
     versement_total DECIMAL(10, 2) NOT NULL,
     versement_min_retenu DECIMAL(10, 2) NOT NULL,
     taux_applique DECIMAL(5, 4) NOT NULL,
-    montant_salaire DECIMAL(10, 2) NOT NULL,
-    UNIQUE KEY uk_jour_livreur_moto (date_jour, id_livreur, id_moto),
-    CONSTRAINT fk_sj_livreur
-        FOREIGN KEY (id_livreur) REFERENCES livreur(id)
-        ON DELETE RESTRICT
-        ON UPDATE CASCADE,
-    CONSTRAINT fk_sj_moto
-        FOREIGN KEY (id_moto) REFERENCES moto(id)
-        ON DELETE RESTRICT
-        ON UPDATE CASCADE
-) ;
+    montant_salaire DECIMAL(10, 2) NOT NULL
+);
+
+alter table salaire_journalier
+    ADD CONSTRAINT fk_sj_livreur
+        FOREIGN KEY (id_liv) REFERENCES livreurs(id_liv),
+    ADD CONSTRAINT fk_sj_moto
+        FOREIGN KEY (id_mot) REFERENCES motos(id_mot);
