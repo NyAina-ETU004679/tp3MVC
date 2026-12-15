@@ -75,43 +75,21 @@ ALTER TABLE desservir
 ADD CONSTRAINT fk_desservir_depot FOREIGN KEY (id_dep) REFERENCES depots(id_dep),
 ADD CONSTRAINT fk_desservir_zone FOREIGN KEY (id_zon) REFERENCES zones(id_zon);
 
-CREATE TABLE IF NOT EXISTS historique_versement_minimum (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_mot INT NOT NULL,
-    versement_minimum DECIMAL(12, 2) NOT NULL,
-    date_debut_effet DATE NOT NULL,
-    CONSTRAINT chk_versement_min_positif
-        CHECK (versement_minimum >= 0)
-) ;
-alter table historique_versement_minimum
-    ADD CONSTRAINT fk_hvm_moto
-    FOREIGN KEY (id_mot) REFERENCES motos(id_mot);
-
-CREATE TABLE IF NOT EXISTS parametre_salaire (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    taux_inferieur DECIMAL(5, 4) NOT NULL,
-    taux_superieur DECIMAL(5, 4) NOT NULL,
-    date_debut_effet DATE NOT NULL,
-    CONSTRAINT chk_taux_valides
-        CHECK (
-            taux_inferieur >= 0 AND taux_inferieur <= 1
-            AND taux_superieur >= 0 AND taux_superieur <= 1
-        )
-) ;
-
-CREATE TABLE IF NOT EXISTS salaire_journalier (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    date_jour DATE NOT NULL,
-    id_liv INT NOT NULL,
-    id_mot INT NOT NULL,
-    versement_total DECIMAL(10, 2) NOT NULL,
-    versement_min_retenu DECIMAL(10, 2) NOT NULL,
-    taux_applique DECIMAL(5, 4) NOT NULL,
-    montant_salaire DECIMAL(10, 2) NOT NULL
+CREATE TABLE IF NOT EXISTS regle_salaire (
+    id_reg INT AUTO_INCREMENT PRIMARY KEY,
+    date_application_reg DATE NOT NULL,
+    taux_superieur_reg DECIMAL(5, 4) NOT NULL,
+    taux_inferieur_reg DECIMAL(5, 4) NOT NULL
 );
 
-alter table salaire_journalier
-    ADD CONSTRAINT fk_sj_livreur
-        FOREIGN KEY (id_liv) REFERENCES livreurs(id_liv),
-    ADD CONSTRAINT fk_sj_moto
-        FOREIGN KEY (id_mot) REFERENCES motos(id_mot);
+ALTER TABLE tournees
+ADD COLUMN id_reg INT NOT NULL;
+
+ALTER TABLE tournees
+ADD CONSTRAINT fk_tournee_regle
+FOREIGN KEY (id_reg)
+REFERENCES regle_salaire(id_reg);
+
+ALTER TABLE tournees
+ADD COLUMN id_reg INT NOT NULL,
+ADD CONSTRAINT fk_tournee_regle FOREIGN KEY (id_reg) REFERENCES regle_salaire(id_reg);
