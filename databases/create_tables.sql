@@ -89,7 +89,3 @@ ALTER TABLE tournees
 ADD CONSTRAINT fk_tournee_regle
 FOREIGN KEY (id_reg)
 REFERENCES regle_salaire(id_reg);
-
-ALTER TABLE tournees
-ADD COLUMN id_reg INT NOT NULL,
-ADD CONSTRAINT fk_tournee_regle FOREIGN KEY (id_reg) REFERENCES regle_salaire(id_reg);
